@@ -3,35 +3,42 @@
   /* ─── THEME ─── */
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  root.setAttribute('data-theme', savedTheme);
-  themeBtn.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '🌙' : '☀️';
+    themeMeta.content = theme === 'dark' ? '#050a14' : '#f0f4ff';
+  }
+  // O tema salvo já foi aplicado no <head>; aqui só sincroniza o botão
+  applyTheme(root.getAttribute('data-theme'));
 
   themeBtn.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    themeBtn.textContent = next === 'dark' ? '🌙' : '☀️';
-    localStorage.setItem('theme', next);
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* armazenamento bloqueado */ }
   });
 
   /* ─── MOBILE MENU ─── */
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobileNav');
 
-  hamburger.addEventListener('click', () => {
-    const isOpen = hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open', isOpen);
-    hamburger.setAttribute('aria-expanded', isOpen);
-  });
+  function setMenu(open) {
+    hamburger.classList.toggle('open', open);
+    mobileNav.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+    hamburger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
 
-  // Close mobile nav on link click
-  mobileNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileNav.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', false);
-    });
+  hamburger.addEventListener('click', () => setMenu(!hamburger.classList.contains('open')));
+
+  // Fecha ao clicar em um link ou apertar Esc
+  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && hamburger.classList.contains('open')) {
+      setMenu(false);
+      hamburger.focus();
+    }
   });
 
   /* ─── TYPING EFFECT ─── */
@@ -134,8 +141,10 @@
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', b === btn);
+      });
       const filter = btn.dataset.filter;
 
       projectCards.forEach(card => {
@@ -145,38 +154,83 @@
     });
   });
 
-  /* ─── CONTACT FORM VALIDATION ─── */
+  /* ─── CONTACT FORM ─── */
+  // O envio usa o FormSubmit (formsubmit.co), que repassa a mensagem por e-mail.
+  const CONTACT_EMAIL = 'jvcarneiro2006@outlook.com';
+  const contactForm = document.getElementById('contactForm');
   const submitBtn = document.getElementById('submitBtn');
+  const submitLabel = document.getElementById('submitLabel');
+  const formFail = document.getElementById('formFail');
+  const formSuccess = document.getElementById('formSuccess');
 
-  function validateField(id, errId, validator) {
-    const input = document.getElementById(id);
-    const err = document.getElementById(errId);
-    const valid = validator(input.value.trim());
-    input.classList.toggle('error', !valid);
-    err.classList.toggle('show', !valid);
-    return valid;
+  const fields = [
+    { id: 'contactName',    err: 'errName',    valid: v => v.length >= 2 },
+    { id: 'contactEmail',   err: 'errEmail',   valid: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+    { id: 'contactSubject', err: 'errSubject', valid: v => v.length >= 3 },
+    { id: 'contactMessage', err: 'errMessage', valid: v => v.length >= 10 },
+  ].map(f => ({ ...f, input: document.getElementById(f.id), errEl: document.getElementById(f.err) }));
+
+  function showError(field, hasError) {
+    field.input.classList.toggle('error', hasError);
+    field.input.setAttribute('aria-invalid', hasError);
+    field.errEl.classList.toggle('show', hasError);
   }
 
-  submitBtn.addEventListener('click', () => {
-    const nameOk    = validateField('contactName',    'errName',    v => v.length >= 2);
-    const emailOk   = validateField('contactEmail',   'errEmail',   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-    const subjectOk = validateField('contactSubject', 'errSubject', v => v.length >= 3);
-    const msgOk     = validateField('contactMessage', 'errMessage', v => v.length >= 10);
+  // Limpa borda e mensagem de erro ao digitar
+  fields.forEach(f => f.input.addEventListener('input', () => showError(f, false)));
 
-    if (nameOk && emailOk && subjectOk && msgOk) {
-      // Simulate sending
-      submitBtn.textContent = 'Enviando...';
-      submitBtn.disabled = true;
-      setTimeout(() => {
-        document.getElementById('formBody').style.display = 'none';
-        document.getElementById('formSuccess').classList.add('show');
-      }, 1200);
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+
+    const invalid = fields.filter(f => {
+      const bad = !f.valid(f.input.value.trim());
+      showError(f, bad);
+      return bad;
+    });
+    if (invalid.length) {
+      invalid[0].input.focus();
+      return;
+    }
+
+    const [name, email, subject, message] = fields.map(f => f.input.value.trim());
+    formFail.classList.remove('show');
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Enviando...';
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+        method: 'POST',
+        signal: AbortSignal.timeout(45000), // o serviço às vezes demora ~15 s
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name, email, subject, message,
+          _subject: 'Portfólio: ' + subject,
+          _replyto: email,
+          _template: 'table',
+          _honey: contactForm.elements._honey.value,
+        }),
+      });
+      const data = await res.json();
+      // O FormSubmit responde "success" como texto ("true"/"false")
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Falha no envio');
+
+      contactForm.style.display = 'none';
+      formSuccess.classList.add('show');
+      formSuccess.focus();
+    } catch (err) {
+      console.error('Formulário de contato:', err);
+      const link = document.createElement('a');
+      link.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(message + '\n\n' + name + ' (' + email + ')');
+      link.textContent = 'enviar pelo seu aplicativo de e-mail';
+      formFail.replaceChildren('Não foi possível enviar agora. Tente de novo ou ', link, '.');
+      formFail.classList.add('show');
+    } finally {
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Enviar Mensagem';
     }
   });
 
-  // Clear error on input
-  ['contactName','contactEmail','contactSubject','contactMessage'].forEach(id => {
-    document.getElementById(id).addEventListener('input', function() {
-      this.classList.remove('error');
-    });
-  });
+  /* ─── FOOTER YEAR ─── */
+  document.getElementById('year').textContent = new Date().getFullYear();

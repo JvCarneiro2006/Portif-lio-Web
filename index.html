@@ -3,7 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dev Portfolio | Full Stack Developer</title>
+  <title>João Vitor Carneiro | Desenvolvedor Full Stack</title>
+  <meta name="description" content="Portfólio de João Vitor Carneiro, desenvolvedor Full Stack com foco em Front-End: HTML, CSS, JavaScript, C# e .NET." />
+  <meta name="author" content="João Vitor Carneiro" />
+  <meta name="theme-color" content="#050a14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="João Vitor Carneiro | Desenvolvedor Full Stack" />
+  <meta property="og:description" content="Conheça meus projetos, habilidades e formas de contato." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12' fill='none' stroke='%2300b4d8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- Aplica o tema salvo antes de desenhar a página (evita o "pisca" escuro) -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -12,15 +27,20 @@
 
 <body>
 
+<!-- Ícones reutilizáveis: <svg><use href="#icon-github"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></symbol>
+</svg>
+
 <!-- ═══════════════════════════════════════
      NAVBAR
 ═══════════════════════════════════════ -->
-<nav id="navbar">
+<nav id="navbar" aria-label="Menu principal">
   <div class="container">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo">&lt;DevPort /&gt;</a>
+      <a href="#hero" class="nav-logo">&lt;João Carneiro /&gt;</a>
 
-      <ul class="nav-links" role="navigation" aria-label="Menu principal">
+      <ul class="nav-links">
         <li><a href="#hero" class="active">Início</a></li>
         <li><a href="#about">Sobre</a></li>
         <li><a href="#skills">Habilidades</a></li>
@@ -30,13 +50,13 @@
 
       <div class="nav-actions">
         <button id="themeToggle" aria-label="Alternar tema" title="Alternar tema claro/escuro">🌙</button>
-        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu" aria-controls="mobileNav" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </div>
-  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Menu mobile">
+  <div class="mobile-nav" id="mobileNav">
     <a href="#hero">Início</a>
     <a href="#about">Sobre</a>
     <a href="#skills">Habilidades</a>
@@ -91,7 +111,7 @@
           <div class="avatar-ring-2"></div>
           <div class="avatar-img">
             <!-- SVG avatar illustration -->
-            <svg class="avatar-svg" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="avatar-svg" aria-hidden="true" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="170" cy="170" r="170" fill="#0d1b2e"/>
               <!-- Body -->
               <ellipse cx="170" cy="290" rx="80" ry="50" fill="#1a2d4a"/>
@@ -199,21 +219,21 @@
           <div class="highlight-item reveal">
             <div class="highlight-icon">🎯</div>
             <div class="highlight-content">
-              <h4>Foco em Resultados</h4>
+              <h3>Foco em Resultados</h3>
               <p>Entrego soluções que geram impacto real para o negócio e para o usuário final</p>
             </div>
           </div>
           <div class="highlight-item reveal">
             <div class="highlight-icon">⚡</div>
             <div class="highlight-content">
-              <h4>Performance First</h4>
+              <h3>Performance First</h3>
               <p>Otimização de código e experiência de usuário em cada projeto desenvolvido</p>
             </div>
           </div>
           <div class="highlight-item reveal">
             <div class="highlight-icon">🔄</div>
             <div class="highlight-content">
-              <h4>Aprendizado Contínuo</h4>
+              <h3>Aprendizado Contínuo</h3>
               <p>Sempre atualizado com as melhores práticas e tecnologias do mercado</p>
             </div>
           </div>
@@ -268,7 +288,7 @@
             <span class="skill-name">Bootstrap</span>
             <span class="skill-pct">65%</span>
           </div>
-          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
         </div>
       </div>
 
@@ -358,10 +378,10 @@
     </div>
 
     <div class="projects-filter reveal">
-      <button class="filter-btn active" data-filter="all">Todos</button>
-      <button class="filter-btn" data-filter="frontend">Front-End</button>
-      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-      <button class="filter-btn" data-filter="backend">Back-End</button>
+      <button type="button" class="filter-btn active" aria-pressed="true" data-filter="all">Todos</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter="frontend">Front-End</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter="fullstack">Full Stack</button>
+      <button type="button" class="filter-btn" aria-pressed="false" data-filter="backend">Back-End</button>
     </div>
 
     <div class="projects-grid" id="projectsGrid">
@@ -378,11 +398,11 @@
           </div>
         </div>
         <div class="project-body">
-          <h3 class="project-name">FrotaHub — Controle de Veiculos</h3>
+          <h3 class="project-name">FrotaHub — Controle de Veículos</h3>
           <p class="project-desc">Plataforma de gerenciamento de frotas que centraliza informações dos veículos, permitindo acompanhar localização, responsáveis, disponibilidade e manutenção de forma prática e organizada.</p>
           <div class="project-actions">
             <a href="#" class="project-btn github" aria-label="Ver código no GitHub">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
+              <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
               GitHub
             </a>
             <a href="#" class="project-btn demo" aria-label="Ver demonstração ao vivo">
@@ -409,7 +429,7 @@
           <p class="project-desc">Plataforma de gestão de riscos cibernéticos que automatiza a análise de ameaças, identifica vulnerabilidades e gera relatórios inteligentes para apoiar decisões em segurança da informação.</p>
           <div class="project-actions">
             <a href="#" class="project-btn github" aria-label="Ver código no GitHub">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
+              <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
               GitHub
             </a>
             <a href="#" class="project-btn demo" aria-label="Ver demonstração ao vivo">
@@ -433,10 +453,10 @@
         </div>
         <div class="project-body">
           <h3 class="project-name">Barbearia - Site para Barbearia</h3>
-          <p class="project-desc">Um site para auxilio de barbearias, para que possam marcar seus atendimentos mais rapidamente e tenham o controle de clientes.</p>
+          <p class="project-desc">Um site para auxílio de barbearias, para que possam marcar seus atendimentos mais rapidamente e tenham o controle de clientes.</p>
           <div class="project-actions">
             <a href="#" class="project-btn github" aria-label="Ver código no GitHub">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
+              <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
               GitHub
             </a>
             <a href="#" class="project-btn demo" aria-label="Ver demonstração ao vivo">
@@ -459,12 +479,12 @@
           </div>
         </div>
         <div class="project-body">
-          <h3 class="project-name">Convertly - Conversor de Valor Monetario</h3>
-          <p class="project-desc">Conversor de moedas que permite converter valores entre diferentes moedas de forma rápida e prática, utilizando cotações atualizadas para facilitar consultas e conversões internacionais, inclusive de cripto moedas.</p>
+          <h3 class="project-name">Convertly - Conversor de Valor Monetário</h3>
+          <p class="project-desc">Conversor de moedas que permite converter valores entre diferentes moedas de forma rápida e prática, utilizando cotações atualizadas para facilitar consultas e conversões internacionais, inclusive de criptomoedas.</p>
           <div class="project-actions">
             <a href="https://github.com/JvCarneiro2006/Conversor-de-Moedas" class="project-btn github" aria-label="Ver código no GitHub">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
-              GitHubsdas
+              <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+              GitHub
             </a>
             <a href="https://jvcarneiro2006.github.io/Conversor-de-Moedas/" class="project-btn demo" aria-label="Ver demonstração ao vivo">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -490,7 +510,7 @@
           <p class="project-desc">API RESTful para controle financeiro pessoal com autenticação segura, relatórios analíticos, categorias e exportação de dados em PDF.</p>
           <div class="project-actions">
             <a href="#" class="project-btn github" aria-label="Ver código no GitHub">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
+              <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
               GitHub
             </a>
             <a href="#" class="project-btn demo" aria-label="Ver demonstração ao vivo">
@@ -517,7 +537,7 @@
           <p class="project-desc">Editor de design web leve com Canvas HTML5, layers, ferramentas de desenho, filtros e exportação de alta resolução sem dependências externas.</p>
           <div class="project-actions">
             <a href="#" class="project-btn github" aria-label="Ver código no GitHub">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
+              <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
               GitHub
             </a>
             <a href="#" class="project-btn demo" aria-label="Ver demonstração ao vivo">
@@ -553,7 +573,7 @@
         </p>
 
         <div class="contact-links">
-          <a href="mailto:lucas.mendes@email.com" class="contact-link">
+          <a href="mailto:jvcarneiro2006@outlook.com" class="contact-link">
             <div class="contact-link-icon">✉️</div>
             <div>
               <div class="contact-link-label">E-mail</div>
@@ -567,51 +587,54 @@
               <div class="contact-link-value">linkedin.com/in/joaocarneiro</div>
             </div>
           </a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <a href="https://github.com/JvCarneiro2006" target="_blank" rel="noopener noreferrer" class="contact-link">
             <div class="contact-link-icon">🐙</div>
             <div>
               <div class="contact-link-label">GitHub</div>
-              <div class="contact-link-value">github.com/joaocarneiro</div>
+              <div class="contact-link-value">github.com/JvCarneiro2006</div>
             </div>
           </a>
         </div>
       </div>
 
-      <div class="contact-form reveal" role="form" aria-label="Formulário de contato">
-        <div id="formSuccess" class="form-success">
+      <div class="contact-form reveal">
+        <div id="formSuccess" class="form-success" role="status" tabindex="-1">
           <div style="font-size:2rem;margin-bottom:12px;">✅</div>
           <strong>Mensagem enviada com sucesso!</strong>
           <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:8px;">Entrarei em contato em breve. Obrigado!</p>
         </div>
 
-        <div id="formBody">
+        <form id="contactForm" action="https://formsubmit.co/jvcarneiro2006@outlook.com" method="POST" aria-label="Formulário de contato" novalidate>
+          <!-- Campo-isca contra robôs de spam: pessoas não veem nem preenchem -->
+          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-row">
             <div class="form-group">
               <label for="contactName">Nome *</label>
-              <input type="text" id="contactName" placeholder="Seu nome completo" autocomplete="name" />
+              <input type="text" id="contactName" name="name" required aria-describedby="errName" placeholder="Seu nome completo" autocomplete="name" />
               <div class="form-error" id="errName">Por favor, informe seu nome.</div>
             </div>
             <div class="form-group">
               <label for="contactEmail">E-mail *</label>
-              <input type="email" id="contactEmail" placeholder="seu@email.com" autocomplete="email" />
+              <input type="email" id="contactEmail" name="email" required aria-describedby="errEmail" placeholder="seu@email.com" autocomplete="email" />
               <div class="form-error" id="errEmail">Informe um e-mail válido.</div>
             </div>
           </div>
           <div class="form-group">
             <label for="contactSubject">Assunto *</label>
-            <input type="text" id="contactSubject" placeholder="Ex: Proposta de projeto" />
+            <input type="text" id="contactSubject" name="subject" required aria-describedby="errSubject" placeholder="Ex: Proposta de projeto" />
             <div class="form-error" id="errSubject">Por favor, informe o assunto.</div>
           </div>
           <div class="form-group">
             <label for="contactMessage">Mensagem *</label>
-            <textarea id="contactMessage" placeholder="Descreva seu projeto ou dúvida..."></textarea>
+            <textarea id="contactMessage" name="message" required aria-describedby="errMessage" placeholder="Descreva seu projeto ou dúvida..."></textarea>
             <div class="form-error" id="errMessage">Por favor, escreva sua mensagem.</div>
           </div>
-          <button class="btn btn-primary" id="submitBtn" style="width:100%;justify-content:center;" type="button">
+          <button class="btn btn-primary" id="submitBtn" style="width:100%;justify-content:center;" type="submit">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Enviar Mensagem
+            <span id="submitLabel">Enviar Mensagem</span>
           </button>
-        </div>
+          <p id="formFail" class="form-fail" role="alert"></p>
+        </form>
       </div>
 
     </div>
@@ -625,15 +648,15 @@
   <div class="container">
     <div class="footer-inner">
       <a href="#hero" class="footer-logo">&lt;João Vitor Carneiro /&gt;</a>
-      <p class="footer-copy">© 2025 João Vitor Carneiro. Todos os direitos reservados.</p>
+      <p class="footer-copy">© <span id="year">2026</span> João Vitor Carneiro. Todos os direitos reservados.</p>
       <div class="footer-socials">
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
+        <a href="https://github.com/JvCarneiro2006" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub">
+          <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
         </a>
         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
-        <a href="mailto:lucas.mendes@email.com" class="social-link" aria-label="E-mail" title="E-mail">
+        <a href="mailto:jvcarneiro2006@outlook.com" class="social-link" aria-label="E-mail" title="E-mail">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </a>
       </div>
